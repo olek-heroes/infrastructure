@@ -1,0 +1,36 @@
+{
+    "compileOnSave": true,
+    "compilerOptions": {
+        // Compiler options.
+        "noEmit": true,
+        "target": "ES2022",
+        "lib": [
+            "ESNext",
+            "DOM",
+            "DOM.Iterable",
+            "DOM.AsyncIterable",
+            "WebWorker.ImportScripts",
+            "ScriptHost"
+        ],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "skipLibCheck": true,
+
+        // Strictness and language service options.
+        "strict": true,
+        "allowJs": false,
+        "checkJs": false,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "forceConsistentCasingInFileNames": true,
+        "allowUnreachableCode": false,
+        "allowUnusedLabels": false,
+        "strictNullChecks": true,
+        "strictPropertyInitialization": true,
+        "types": ["node"]
+    },
+    "include": ["scripts/**/*.ts", "src/**/*.ts"],
+    "exclude": ["node_modules", "dist"]
+}
