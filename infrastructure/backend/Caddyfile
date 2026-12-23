@@ -1,0 +1,4 @@
+{$CADDY_API_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy {$CADDY_API_UPSTREAM}
+}
