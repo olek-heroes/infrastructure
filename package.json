@@ -1,0 +1,47 @@
+{
+    "name": "@enershift/infrastructure",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Infrastruktura projektu na konkurs HackHeroes",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/olek-heroes/infrastructure.git"
+    },
+    "type": "module",
+    "scripts": {
+        "commitlint": "commitlint",
+        "format": "oxfmt --write .",
+        "format:check": "oxfmt --check .",
+        "lint": "oxlint --no-error-on-unmatched-pattern .",
+        "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
+        "lint:staged": "lint-staged"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@types/node": "^22.0.0",
+        "lefthook": "^2.3.3",
+        "lint-staged": "^17.4.1",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.98.0",
+        "typescript": "^7.1.2"
+    },
+    "lint-staged": {
+        "**/*.{ts,tsx,mts,cts}": [
+            "oxlint --fix",
+            "oxfmt --write"
+        ],
+        "**/*.{json,jsonc,json5,md,yml,yaml,css,toml}": [
+            "oxfmt --write --no-error-on-unmatched-pattern"
+        ]
+    },
+    "commitlint": {
+        "extends": [
+            "@commitlint/config-conventional"
+        ]
+    },
+    "engines": {
+        "node": ">=22.22.1"
+    },
+    "packageManager": "bun@1.4.0"
+}
