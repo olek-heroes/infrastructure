@@ -1,0 +1,5 @@
+# Use LF for text files in the repository and on checkout.
+* text=auto eol=lf
+
+# Bun's generated lockfile uses a text format.
+/bun.lock text eol=lf
