@@ -31,6 +31,6 @@
         "strictPropertyInitialization": true,
         "types": ["node"]
     },
-    "include": ["scripts/**/*.ts", "src/**/*.ts"],
+    "include": ["./**/*.ts"],
     "exclude": ["node_modules", "dist"]
 }
