@@ -1,0 +1,21 @@
+# IDE files.
+/**/.idea/
+/**/.vscode/
+/**/.vs/
+/**/.cursor/
+# AI files.
+/**/.claude/
+/**/.codex/
+/**/.ai/
+
+# Bun dependencies.
+/node_modules/
+
+# Environment variables.
+/**/*.env*
+!/**/.env.example
+!/**/.env.*.example
+
+# Operating system's files.
+/**/.DS_Store
+/**/*.ini
