@@ -10,7 +10,8 @@
         "lint": "oxlint --no-error-on-unmatched-pattern .",
         "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
         "lint:staged": "lint-staged",
-        "typecheck": "tsc --project tsconfig.json"
+        "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.test.json",
+        "test": "bun test --pass-with-no-tests"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",
