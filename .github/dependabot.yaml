@@ -3,26 +3,26 @@
 ---
 version: 2
 multi-ecosystem-groups:
-  dependencies:
-    schedule:
-      interval: monthly
-      time: "09:00"
-      timezone: Europe/Warsaw
-    open-pull-requests-limit: 10
-    labels:
-      - "deps"
-    commit-message:
-      prefix: "chore(deps):"
+    dependencies:
+        schedule:
+            interval: monthly
+            time: "09:00"
+            timezone: Europe/Warsaw
+        open-pull-requests-limit: 10
+        labels:
+            - "deps"
+        commit-message:
+            prefix: "chore(deps):"
 updates:
-  - package-ecosystem: github-actions
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: dependencies
-    labels:
-      - "deps/actions"
-  - package-ecosystem: bun
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: dependencies
-    labels:
-      - "deps/bun"
+    - package-ecosystem: github-actions
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+      labels:
+          - "deps/actions"
+    - package-ecosystem: bun
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+      labels:
+          - "deps/bun"

@@ -3,72 +3,72 @@
 ---
 name: enershift-backend
 services:
-  backend:
-    container_name: ${COMPOSE_PROJECT_NAME}-backend
-    image: ${BACKEND_IMAGE:?Ustaw BACKEND_IMAGE}
-    restart: unless-stopped
-    env_file:
-      - ./backend/.env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      dragonfly:
-        condition: service_started
-    networks:
-      - backend_private
-      - analytics_private
-  postgres:
-    container_name: ${COMPOSE_PROJECT_NAME}-postgres
-    image: postgres:17.12-alpine
-    restart: unless-stopped
-    env_file: ./backend/.env
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
-        ]
-      interval: 5s
-      timeout: 3s
-      retries: 12
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - backend_private
-  dragonfly:
-    container_name: ${COMPOSE_PROJECT_NAME}-dragonfly
-    image: docker.dragonflydb.io/dragonflydb/dragonfly:v2.2.1
-    restart: unless-stopped
-    command: ["--cache_mode=true", "--dbfilename="]
-    env_file: ./backend/.env
-    ulimits:
-      memlock: -1
-    networks:
-      - backend_private
-  rustfs:
-    container_name: ${COMPOSE_PROJECT_NAME}-rustfs
-    image: rustfs/rustfs:1.0.7
-    profiles:
-      - local
-    restart: unless-stopped
-    command: ["/data"]
-    ports:
-      - "127.0.0.1:9000:9000"
-    env_file: ./backend/.env
-    volumes:
-      - rustfs_data:/data
-    networks:
-      - backend_private
-      - storage_local
+    backend:
+        container_name: ${COMPOSE_PROJECT_NAME}-backend
+        image: ${BACKEND_IMAGE:?Ustaw BACKEND_IMAGE}
+        restart: unless-stopped
+        env_file:
+            - ./backend/.env
+        depends_on:
+            postgres:
+                condition: service_healthy
+            dragonfly:
+                condition: service_started
+        networks:
+            - backend_private
+            - analytics_private
+    postgres:
+        container_name: ${COMPOSE_PROJECT_NAME}-postgres
+        image: postgres:17.12-alpine
+        restart: unless-stopped
+        env_file: ./backend/.env
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+                ]
+            interval: 5s
+            timeout: 3s
+            retries: 12
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        networks:
+            - backend_private
+    dragonfly:
+        container_name: ${COMPOSE_PROJECT_NAME}-dragonfly
+        image: docker.dragonflydb.io/dragonflydb/dragonfly:v2.2.1
+        restart: unless-stopped
+        command: ["--cache_mode=true", "--dbfilename="]
+        env_file: ./backend/.env
+        ulimits:
+            memlock: -1
+        networks:
+            - backend_private
+    rustfs:
+        container_name: ${COMPOSE_PROJECT_NAME}-rustfs
+        image: rustfs/rustfs:1.0.7
+        profiles:
+            - local
+        restart: unless-stopped
+        command: ["/data"]
+        ports:
+            - "127.0.0.1:9000:9000"
+        env_file: ./backend/.env
+        volumes:
+            - rustfs_data:/data
+        networks:
+            - backend_private
+            - storage_local
 networks:
-  backend_private:
-    name: ${COMPOSE_PROJECT_NAME}_backend_private
-    internal: true
-  storage_local:
-    name: ${COMPOSE_PROJECT_NAME}_storage_local
-    driver: bridge
+    backend_private:
+        name: ${COMPOSE_PROJECT_NAME}_backend_private
+        internal: true
+    storage_local:
+        name: ${COMPOSE_PROJECT_NAME}_storage_local
+        driver: bridge
 volumes:
-  postgres_data:
-    name: ${COMPOSE_PROJECT_NAME}_postgres_data
-  rustfs_data:
-    name: ${COMPOSE_PROJECT_NAME}_rustfs_data
+    postgres_data:
+        name: ${COMPOSE_PROJECT_NAME}_postgres_data
+    rustfs_data:
+        name: ${COMPOSE_PROJECT_NAME}_rustfs_data

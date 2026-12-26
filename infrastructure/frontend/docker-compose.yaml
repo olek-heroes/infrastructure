@@ -3,8 +3,8 @@
 ---
 name: enershift-frontend
 services:
-  frontend:
-    container_name: ${COMPOSE_PROJECT_NAME}-frontend
-    image: ${FRONTEND_IMAGE:?Ustaw FRONTEND_IMAGE}
-    restart: unless-stopped
-    env_file: ./frontend/.env
+    frontend:
+        container_name: ${COMPOSE_PROJECT_NAME}-frontend
+        image: ${FRONTEND_IMAGE:?Ustaw FRONTEND_IMAGE}
+        restart: unless-stopped
+        env_file: ./frontend/.env
