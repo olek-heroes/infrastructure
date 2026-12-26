@@ -10,6 +10,11 @@
 
 # Bun dependencies.
 /node_modules/
+# Distribution files.
+/**/dist/
+/**/build/
+/**/out/
+/**/*.tsbuildinfo*
 
 # Environment variables.
 /**/*.env*
