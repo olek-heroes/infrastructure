@@ -1,11 +1,11 @@
 void class Main {
-  private constructor() {}
+    private constructor() {}
 
-  static {
-    void this.init();
-  }
+    static {
+        void this.init()
+    }
 
-  private static async init(): Promise<void> {
-    return;
-  }
-};
+    private static async init(): Promise<void> {
+        return
+    }
+}
