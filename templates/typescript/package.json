@@ -2,6 +2,7 @@
     "name": "@enershift/starter",
     "version": "0.0.0",
     "private": true,
+    "description": "Podstawka dla projektów napisanych w TypeScript.",
     "type": "module",
     "scripts": {
         "lefthook": "lefthook install",
