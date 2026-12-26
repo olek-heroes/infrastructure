@@ -37,6 +37,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Check dependency deduplication.
         run: bun dedupe --check
+      - name: Initialize test environment.
+        run: bun run test:init
       - name: Check formatting.
         run: bun run --bun format:check
       - name: Lint the code.

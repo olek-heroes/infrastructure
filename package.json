@@ -14,7 +14,9 @@
         "format:check": "oxfmt --check .",
         "lint": "oxlint --no-error-on-unmatched-pattern .",
         "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
-        "lint:staged": "lint-staged"
+        "lint:staged": "lint-staged",
+        "test": "bun test --pass-with-no-tests",
+        "test:init": "bun ./tests/TestEnvironment.ts"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",
