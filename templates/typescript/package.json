@@ -4,6 +4,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "lefthook": "lefthook install",
         "commitlint": "commitlint",
         "format": "oxfmt --write .",
         "format:check": "oxfmt --check .",
