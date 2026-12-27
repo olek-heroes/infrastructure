@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# Checks the TypeScript project with Bun.
+---
+name: Continuous Integration.
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+permissions:
+    contents: read
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+env:
+    BUN_VERSION: "1.4.0"
+jobs:
+    quality:
+        name: Verify quality of codebase.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Check out repository.
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Set up Bun.
+              uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Cache Bun dependencies.
+              uses: actions/cache@v5
+              with:
+                  path: ~/.bun/install/cache
+                  key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
+            - name: Install dependencies.
+              run: bun install --frozen-lockfile
+            - name: Check for removable duplicate Bun dependencies.
+              run: bun dedupe --check || echo "::warning::Bun found removable duplicate dependencies."
+            - name: Check formatting using Oxfmt.
+              run: bun run format:check
+            - name: Lint TypeScript files using Oxlint.
+              run: bun run lint
+            - name: Check types of TypeScript files.
+              run: bun run typecheck
+            - name: Run tests.
+              run: bun run test
+            - name: Build project.
+              run: bun run build
