@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-release-config.json
+# Groups pull requests in GitHub's automatically generated release notes.
+---
+changelog:
+    categories:
+        - title: Breaking Changes
+          labels:
+              - breaking-change
+        - title: Features
+          labels:
+              - enhancement
+              - feature
+        - title: Fixes
+          labels:
+              - bug
+        - title: Maintenance
+          labels:
+              - documentation
+              - deps
+              - maintenance
+              - refactor
+        - title: Other Changes
+          labels:
+              - "*"

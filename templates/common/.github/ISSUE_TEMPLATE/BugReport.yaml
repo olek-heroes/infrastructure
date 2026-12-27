@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+# Collects bug reports and details that help reproduce them.
+---
+name: Bug report
+description: Report a problem you encountered.
+body:
+    - type: textarea
+      id: bug-description
+      attributes:
+          label: What happened?
+          description: Summarize what happened.
+          placeholder: Keep it simple, you'll describe it more later.
+      validations:
+          required: true
+    - type: textarea
+      id: expected-behavior
+      attributes:
+          label: Expected Behavior
+          description: What did you expect to happen?
+          placeholder: You can both summarize or paste an output here.
+      validations:
+          required: true
+    - type: textarea
+      id: reproduction-steps
+      attributes:
+          label: Reproduction Steps
+          description: If you know how to reproduce the bug, list the steps.
+    - type: input
+      id: affected-version
+      attributes:
+          label: Affected Version
+          description: Enter the release or commit where you saw the bug.
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          description: Include your operating system, browser, or other relevant tools.
+          placeholder: Paste it right here, you can also attach commands that you used to get these variables.
+    - type: textarea
+      id: logs-or-screenshots
+      attributes:
+          label: Debugging Assets
+          description: Paste relevant error messages or attach screenshots that show the issue.

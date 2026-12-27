@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+# Collects feature requests and the problems they would solve.
+---
+name: Feature request
+description: Suggest a new feature or improvement.
+body:
+    - type: textarea
+      id: problem
+      attributes:
+          label: What problem would this solve?
+          description: Summarize the problem you want to solve.
+          placeholder: Keep it brief. You can share a specific example below.
+      validations:
+          required: true
+    - type: textarea
+      id: proposed-change
+      attributes:
+          label: Proposed Change
+          description: What change would you like to see?
+          placeholder: Describe how the feature should work.
+      validations:
+          required: true
+    - type: textarea
+      id: use-case
+      attributes:
+          label: Example Use Case
+          description: Walk through a situation where you would use this feature.
+          placeholder: I was trying to [task]. With this feature, I could [result].
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives Considered
+          description: Share any workarounds you tried or other approaches you considered.
+    - type: textarea
+      id: related-material
+      attributes:
+          label: Related Links or Screenshots
+          description: Share related issues, examples, or screenshots that illustrate the request.
