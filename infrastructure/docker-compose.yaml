@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
-# Ogólna konfiguracja dla serwera WWW przygotowana pod projekt Enershift.
+# Konfiguracja serwera WWW dla projektu Enershift.
 ---
 name: enershift-caddy
 services:

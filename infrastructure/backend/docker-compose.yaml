@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
-# Konfiguracja serwisu API oraz jego lokalnych mikroserwisów.
+# Konfiguracja usługi API i jej usług pomocniczych.
 ---
 name: enershift-backend
 services:
