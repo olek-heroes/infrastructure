@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/hadolint/hadolint/master/contrib/hadolint.json
+# Shared Dockerfile lint rules and required OCI image labels.
+---
+failure-threshold: warning
+ignored: []
+label-schema:
+    org.opencontainers.image.authors: text
+    org.opencontainers.image.base.digest: text
+    org.opencontainers.image.base.name: text
+    org.opencontainers.image.created: rfc3339
+    org.opencontainers.image.description: text
+    org.opencontainers.image.documentation: url
+    org.opencontainers.image.licenses: text
+    org.opencontainers.image.revision: text
+    org.opencontainers.image.source: url
+    org.opencontainers.image.title: text
+    org.opencontainers.image.url: url
+    org.opencontainers.image.vendor: text
+    org.opencontainers.image.version: text
+override:
+    warning:
+        - DL3015
+        - DL3019
+        - DL3049
