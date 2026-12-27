@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# Provides a starting point for project CI.
+---
+name: Continuous Integration.
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+permissions:
+    contents: read
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+defaults:
+    run:
+        shell: bash
+jobs:
+    quality:
+        name: Verify quality of codebase.
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Check out repository.
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            # Add more steps if needed.
