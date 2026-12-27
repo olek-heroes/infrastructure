@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# Sprawdza projekt TypeScript za pomocą Bun.
+---
+name: Ciągła integracja
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+permissions:
+    contents: read
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+env:
+    BUN_VERSION: "1.4.0"
+jobs:
+    quality:
+        name: Sprawdź jakość kodu
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Pobierz kod z repozytorium
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Skonfiguruj Bun
+              uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Zapisz zależności Bun w pamięci podręcznej
+              uses: actions/cache@v5
+              with:
+                  path: ~/.bun/install/cache
+                  key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
+            - name: Zainstaluj zależności
+              run: bun install --frozen-lockfile
+            - name: Sprawdź, czy można usunąć zduplikowane zależności Bun
+              run: bun dedupe --check || echo "::warning::Bun wykrył zduplikowane zależności, które można usunąć."
+            - name: Sprawdź formatowanie za pomocą Oxfmt
+              run: bun run format:check
+            - name: Przeanalizuj kod TypeScript za pomocą Oxlint
+              run: bun run lint
+            - name: Sprawdź typy w plikach TypeScript
+              run: bun run typecheck
+            - name: Uruchom testy
+              run: bun run test
+            - name: Zbuduj projekt
+              run: bun run build

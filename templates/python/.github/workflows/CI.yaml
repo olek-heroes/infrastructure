@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+---
+name: Ciągła integracja
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+permissions:
+    contents: read
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+jobs:
+    quality:
+        name: Sprawdź jakość kodu
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Pobierz kod z repozytorium
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Skonfiguruj uv
+              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+              with:
+                  version: latest-known
+                  require-checksums: true
+                  enable-cache: true
+            - name: Zainstaluj Pythona
+              run: uv python install
+            - name: Zainstaluj zależności
+              run: uv sync --locked
+            - name: Sprawdź formatowanie
+              run: uv run --locked ruff format --check .
+            - name: Przeanalizuj kod Pythona za pomocą Ruff
+              run: uv run --locked ruff check .
+            - name: Sprawdź typy
+              run: uv run --locked mypy
+            - name: Uruchom testy
+              run: uv run --locked pytest

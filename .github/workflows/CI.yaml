@@ -3,45 +3,47 @@
 ---
 name: CI.
 on:
-  push:
-    branches:
-      - "**"
-  pull_request:
+    push:
+        branches:
+            - "**"
+    pull_request:
 defaults:
-  run:
-    working-directory: .
-    shell: bash
+    run:
+        working-directory: .
+        shell: bash
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
 jobs:
-  quality:
-    name: Verify code quality.
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout the repository.
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Set up Bun.
-        id: setup-bun
-        uses: oven-sh/setup-bun@v2
-      - name: Cache Bun dependencies.
-        uses: actions/cache@v6
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ steps.setup-bun.outputs.bun-version }}-${{ hashFiles('bun.lock') }}
-      - name: Install dependencies.
-        run: bun install --frozen-lockfile
-      - name: Check dependency deduplication.
-        run: bun dedupe --check
-      - name: Check formatting.
-        run: bun run --bun format:check
-      - name: Lint the code.
-        run: bun run --bun lint
-      - name: Check TypeScript types.
-        run: bun run --bun tsc --project tsconfig.json
-      - name: Run tests.
-        run: bun test --pass-with-no-tests
+    quality:
+        name: Verify code quality.
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout the repository.
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Set up Bun.
+              id: setup-bun
+              uses: oven-sh/setup-bun@v2
+            - name: Cache Bun dependencies.
+              uses: actions/cache@v6
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ runner.arch }}-${{ steps.setup-bun.outputs.bun-version }}-${{ hashFiles('bun.lock') }}
+            - name: Install dependencies.
+              run: bun install --frozen-lockfile
+            - name: Check dependency deduplication.
+              run: bun dedupe --check
+            - name: Initialize test environment.
+              run: bun run test:init
+            - name: Check formatting.
+              run: bun run --bun format:check
+            - name: Lint the code.
+              run: bun run --bun lint
+            - name: Check TypeScript types.
+              run: bun run --bun tsc --project tsconfig.json
+            - name: Run tests.
+              run: bun test --pass-with-no-tests

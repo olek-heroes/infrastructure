@@ -2,8 +2,10 @@
     "name": "@enershift/starter",
     "version": "0.0.0",
     "private": true,
+    "description": "Podstawka dla projektów napisanych w TypeScript.",
     "type": "module",
     "scripts": {
+        "lefthook": "lefthook install",
         "commitlint": "commitlint",
         "format": "oxfmt --write .",
         "format:check": "oxfmt --check .",
@@ -11,7 +13,11 @@
         "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
         "lint:staged": "lint-staged",
         "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.test.json",
-        "test": "bun test --pass-with-no-tests"
+        "test": "bun test --pass-with-no-tests",
+        "test:init": "bun ./tests/TestEnvironment.ts",
+        "dev": "bun ./src/Main.ts",
+        "build": "bun build ./src/Main.ts --target=bun --minify --outfile=./dist/Main.js",
+        "start": "bun ./dist/Main.js"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",

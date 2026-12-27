@@ -1,52 +1,52 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
-# Ogólna konfiguracja dla serwera WWW przygotowana pod projekt Enershift.
+# Konfiguracja serwera WWW dla projektu Enershift.
 ---
 name: enershift-caddy
 services:
-  caddy:
-    container_name: enershift-caddy
-    image: caddy:2.11.9-alpine
-    restart: unless-stopped
-    ports:
-      - "${CADDY_PORT_PREFIX}80:80"
-      - "${CADDY_PORT_PREFIX}443:443"
-      - "${CADDY_PORT_PREFIX}443:443/udp"
-    env_file: ./.env
-    volumes:
-      - type: bind
-        source: ./Caddyfile
-        target: /etc/caddy/Caddyfile
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: ./frontend/Caddyfile
-        target: /etc/caddy/frontend/Caddyfile
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: ./backend/Caddyfile
-        target: /etc/caddy/backend/Caddyfile
-        read_only: true
-        bind:
-          create_host_path: false
-      - caddy_data:/data
-      - caddy_config:/config
-    networks:
-      - proxy
-  frontend:
-    networks:
-      - proxy
-  backend:
-    networks:
-      - proxy
+    caddy:
+        container_name: enershift-caddy
+        image: caddy:2.11.9-alpine
+        restart: unless-stopped
+        ports:
+            - "${CADDY_PORT_PREFIX}80:80"
+            - "${CADDY_PORT_PREFIX}443:443"
+            - "${CADDY_PORT_PREFIX}443:443/udp"
+        env_file: ./.env
+        volumes:
+            - type: bind
+              source: ./Caddyfile
+              target: /etc/caddy/Caddyfile
+              read_only: true
+              bind:
+                  create_host_path: false
+            - type: bind
+              source: ./frontend/Caddyfile
+              target: /etc/caddy/frontend/Caddyfile
+              read_only: true
+              bind:
+                  create_host_path: false
+            - type: bind
+              source: ./backend/Caddyfile
+              target: /etc/caddy/backend/Caddyfile
+              read_only: true
+              bind:
+                  create_host_path: false
+            - caddy_data:/data
+            - caddy_config:/config
+        networks:
+            - proxy
+    frontend:
+        networks:
+            - proxy
+    backend:
+        networks:
+            - proxy
 networks:
-  proxy:
-    external: true
-    name: ${CADDY_NETWORK:?Ustaw CADDY_NETWORK}
+    proxy:
+        external: true
+        name: ${CADDY_NETWORK:?Ustaw CADDY_NETWORK}
 volumes:
-  caddy_data:
-    name: enershift-caddy_caddy_data
-  caddy_config:
-    name: enershift-caddy_caddy_config
+    caddy_data:
+        name: enershift-caddy_caddy_data
+    caddy_config:
+        name: enershift-caddy_caddy_config

@@ -2,19 +2,22 @@
     "name": "@enershift/infrastructure",
     "version": "0.1.0",
     "private": true,
-    "description": "Infrastruktura projektu na konkurs HackHeroes",
+    "description": "Infrastruktura projektu na konkurs HackHeroes.",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/olek-heroes/infrastructure.git"
     },
     "type": "module",
     "scripts": {
+        "lefthook": "lefthook install",
         "commitlint": "commitlint",
         "format": "oxfmt --write .",
         "format:check": "oxfmt --check .",
         "lint": "oxlint --no-error-on-unmatched-pattern .",
         "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
-        "lint:staged": "lint-staged"
+        "lint:staged": "lint-staged",
+        "test": "bun test --pass-with-no-tests",
+        "test:init": "bun ./tests/TestEnvironment.ts"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",

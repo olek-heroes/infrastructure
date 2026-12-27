@@ -1,8 +1,8 @@
 import { defineConfig } from "oxfmt"
 
 /**
- * @summary Configuration of Oxfmt.
- * @description Formats all TypeScript, JSON and Markdown files.
+ * @summary Konfiguracja Oxfmt.
+ * @description Formatuje wszystkie pliki TypeScript, JSON i Markdown.
  * @see {@link https://oxc.rs/docs/guide/usage/formatter}
  */
 export default defineConfig({
@@ -26,7 +26,6 @@ export default defineConfig({
         {
             files: ["**/*.{yml,yaml}"],
             options: {
-                tabWidth: 2,
                 printWidth: 80,
             },
         },

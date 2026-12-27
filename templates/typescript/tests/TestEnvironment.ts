@@ -1,6 +1,6 @@
 void class TestEnvironment {
     private constructor() {}
-    
+
     static {
         void this.init()
     }

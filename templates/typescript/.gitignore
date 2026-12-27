@@ -1,21 +1,26 @@
-# IDE files.
+# Pliki środowisk programistycznych.
 /**/.idea/
 /**/.vscode/
 /**/.vs/
 /**/.cursor/
-# AI files.
+# Pliki narzędzi AI.
 /**/.claude/
 /**/.codex/
 /**/.ai/
 
-# Bun dependencies.
+# Zależności Bun.
 /node_modules/
+# Pliki dystrybucyjne.
+/**/dist/
+/**/build/
+/**/out/
+/**/*.tsbuildinfo*
 
-# Environment variables.
+# Pliki zmiennych środowiskowych.
 /**/*.env*
 !/**/.env.example
 !/**/.env.*.example
 
-# Operating system's files.
+# Pliki systemu operacyjnego.
 /**/.DS_Store
 /**/*.ini

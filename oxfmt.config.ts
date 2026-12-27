@@ -26,7 +26,6 @@ export default defineConfig({
         {
             files: ["**/*.{yml,yaml}"],
             options: {
-                tabWidth: 2,
                 printWidth: 80,
             },
         },
