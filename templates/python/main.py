@@ -1,5 +1,5 @@
 def main() -> None:
-    print("Hello from Enershift!")
+    print("Witaj w Enershift!")
 
 
 if __name__ == "__main__":

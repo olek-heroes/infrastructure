@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-# Provides a starting point for project CI.
+# Szablon konfiguracji ciągłej integracji projektu.
 ---
-name: Continuous Integration.
+name: Ciągła integracja
 on:
     push:
     pull_request:
@@ -16,12 +16,12 @@ defaults:
         shell: bash
 jobs:
     quality:
-        name: Verify quality of codebase.
+        name: Sprawdź jakość kodu
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
-            - name: Check out repository.
+            - name: Pobierz kod z repozytorium
               uses: actions/checkout@v7
               with:
                   persist-credentials: false
-            # Add more steps if needed.
+            # W razie potrzeby dodaj kolejne kroki.

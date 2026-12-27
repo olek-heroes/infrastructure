@@ -1,38 +1,38 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
-# Collects feature requests and the problems they would solve.
+# Zbiera propozycje funkcji i opisy problemów, które te funkcje mają rozwiązać.
 ---
-name: Feature request
-description: Suggest a new feature or improvement.
+name: Propozycja funkcji
+description: Zaproponuj nową funkcję lub ulepszenie.
 body:
     - type: textarea
       id: problem
       attributes:
-          label: What problem would this solve?
-          description: Summarize the problem you want to solve.
-          placeholder: Keep it brief. You can share a specific example below.
+          label: Jaki problem rozwiąże ta funkcja?
+          description: Krótko opisz problem, który chcesz rozwiązać.
+          placeholder: Podaj krótki opis. Konkretny przykład możesz opisać poniżej.
       validations:
           required: true
     - type: textarea
       id: proposed-change
       attributes:
-          label: Proposed Change
-          description: What change would you like to see?
-          placeholder: Describe how the feature should work.
+          label: Proponowana zmiana
+          description: Jaka zmiana jest potrzebna?
+          placeholder: Opisz, jak funkcja powinna działać.
       validations:
           required: true
     - type: textarea
       id: use-case
       attributes:
-          label: Example Use Case
-          description: Walk through a situation where you would use this feature.
-          placeholder: I was trying to [task]. With this feature, I could [result].
+          label: Przykład zastosowania
+          description: Opisz sytuację, w której ta funkcja by się przydała.
+          placeholder: Zadanie to [zadanie]. Ta funkcja pozwoliłaby osiągnąć [wynik].
     - type: textarea
       id: alternatives
       attributes:
-          label: Alternatives Considered
-          description: Share any workarounds you tried or other approaches you considered.
+          label: Rozważane alternatywy
+          description: Opisz wypróbowane obejścia lub inne rozważane sposoby rozwiązania problemu.
     - type: textarea
       id: related-material
       attributes:
-          label: Related Links or Screenshots
-          description: Share related issues, examples, or screenshots that illustrate the request.
+          label: Powiązane odnośniki lub zrzuty ekranu
+          description: Dodaj odnośniki do powiązanych zgłoszeń, przykłady lub zrzuty ekranu ilustrujące propozycję.

@@ -1,8 +1,8 @@
 import { defineConfig } from "oxlint"
 
 /**
- * @summary Configuration of Oxlint.
- * @description Lints all TypeScript, JSON and Markdown files.
+ * @summary Konfiguracja Oxlint.
+ * @description Sprawdza pliki TypeScript, JSON i Markdown.
  * @see {@link https://oxc.rs/docs/guide/usage/linter}
  */
 export default defineConfig({
