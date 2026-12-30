@@ -6,13 +6,14 @@ Shared infrastructure and project templates for Enershift, built for the HackHer
 
 Templates are starting points that you copy into a new repository. Later changes here do not reach repositories that were already created from them.
 
-| Template                                       | Use It For                     | Includes                                                                     | CI Checks                             |
-| ---------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------- |
-| [`templates/common`](templates/common)         | Any repository                 | Issue forms, release categories, base CI, Dependabot, Hadolint, Git defaults | None; add the project's own steps     |
-| [`templates/python`](templates/python)         | Python 3.14 applications       | uv, Ruff, mypy, pytest, Lefthook, CI, Dependabot                             | Formatting, lint, types, tests        |
-| [`templates/typescript`](templates/typescript) | TypeScript applications on Bun | Oxfmt, Oxlint, TypeScript, Bun tests, Lefthook, commitlint, CI, Dependabot   | Formatting, lint, types, tests, build |
+| Template                                       | Use It For                     | Includes                                                                                 | CI Checks                             |
+| ---------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------- |
+| [`templates/common`](templates/common)         | Any repository                 | Issue forms, release categories, base CI, Dependabot, Hadolint, Git defaults             | None; add the project's own steps     |
+| [`templates/python`](templates/python)         | Python 3.14 applications       | uv, Ruff, mypy, pytest, Lefthook, CI, Dependabot                                         | Formatting, lint, types, tests        |
+| [`templates/typescript`](templates/typescript) | TypeScript applications on Bun | Oxfmt, Oxlint, TypeScript, Bun tests, Lefthook, commitlint, CI, Dependabot, coding guide | Formatting, lint, types, tests, build |
 
 - When combining `common` with a language template, keep the language template's version of any overlapping file.
+- The TypeScript template has its own `AGENTS.md` with a `CLAUDE.md` symlink. Keep the symlink when you copy the template.
 - The TypeScript template mirrors root configuration such as `oxfmt.config.ts`, `oxlint.config.ts`, and `.lefthook.jsonc`. When a change applies to both, update both.
 
 ## Infrastructure
