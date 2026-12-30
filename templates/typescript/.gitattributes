@@ -1,5 +1,5 @@
-# Stosuj zakończenia wierszy LF w repozytorium i kopii roboczej.
+# Use LF for text files in the repository and on checkout.
 * text=auto eol=lf
 
-# Plik blokady generowany przez Bun ma format tekstowy.
+# Bun's generated lockfile uses a text format.
 /bun.lock text eol=lf

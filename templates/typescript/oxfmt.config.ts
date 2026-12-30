@@ -1,8 +1,8 @@
 import { defineConfig } from "oxfmt"
 
 /**
- * @summary Konfiguracja Oxfmt.
- * @description Formatuje wszystkie pliki TypeScript, JSON i Markdown.
+ * @summary Configuration of Oxfmt.
+ * @description Formats all TypeScript, JSON and Markdown files.
  * @see {@link https://oxc.rs/docs/guide/usage/formatter}
  */
 export default defineConfig({

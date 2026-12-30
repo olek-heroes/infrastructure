@@ -1,7 +1,7 @@
 {
     "compileOnSave": true,
     "compilerOptions": {
-        // Opcje kompilatora.
+        // Compiler options.
         "noEmit": true,
         "target": "ES2022",
         "lib": [
@@ -16,7 +16,7 @@
         "moduleResolution": "Bundler",
         "skipLibCheck": true,
 
-        // Opcje ścisłego sprawdzania typów i usługi językowej.
+        // Strictness and language service options.
         "strict": true,
         "allowJs": false,
         "checkJs": false,
