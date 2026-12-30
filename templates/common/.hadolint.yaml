@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/hadolint/hadolint/master/contrib/hadolint.json
-# Wspólne reguły sprawdzania plików Dockerfile i wymagane etykiety obrazów OCI.
+# Shared Dockerfile lint rules and required OCI image labels.
 ---
 failure-threshold: warning
 ignored: []

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+# Runs the production PostgreSQL database.
+---
+name: enershift-backend
+services:
+    postgres:
+        container_name: ${COMPOSE_PROJECT_NAME}-postgres
+        restart: unless-stopped
+        image: postgres:17.12-alpine
+        env_file: ./backend/.env.postgres
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+                ]
+            interval: 5s
+            timeout: 3s
+            retries: 12
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        networks:
+            - backend_private
+volumes:
+    postgres_data:
+        name: ${COMPOSE_PROJECT_NAME}_postgres_data

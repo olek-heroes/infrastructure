@@ -12,4 +12,4 @@ def test_entry_point() -> None:
         text=True,
     )
 
-    assert result.stdout == "Witaj w Enershift!\n"
+    assert result.stdout == "Hello from Enershift!\n"

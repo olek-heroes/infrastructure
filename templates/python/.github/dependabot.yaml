@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://www.schemastore.org/dependabot-2.0.json
-# Opcje Dependabot: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+# Dependabot options: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 ---
 version: 2
 multi-ecosystem-groups:

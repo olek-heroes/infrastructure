@@ -1,24 +1,24 @@
-# Pliki środowisk programistycznych.
+# IDE files.
 /**/.idea/
 /**/.vscode/
 /**/.vs/
 /**/.cursor/
-# Pliki narzędzi AI.
+# AI files.
 /**/.claude/
 /**/.codex/
 /**/.ai/
 
-# Pliki wynikowe kompilacji.
+# Build output.
 /**/dist/
 /**/build/
 /**/out/
 
-# Pliki zmiennych środowiskowych.
+# Environment variables.
 /**/*.env*
 !/**/.env.example
 !/**/.env.*.example
 
-# Pliki systemu operacyjnego.
+# Operating system's files.
 /**/.DS_Store
 /**/*.ini
 /**/Thumbs.db

@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
-# Prywatny mikroserwis analityczny.
+# Private analytics microservice.
 ---
 name: enershift-ml-service
 services:
     ml-service:
         container_name: ${COMPOSE_PROJECT_NAME}-ml-service
-        image: ${ML_IMAGE:?Ustaw ML_IMAGE}
+        image: ${ML_IMAGE:?Set ML_IMAGE}
         restart: unless-stopped
         env_file: ./ml-service/.env
         networks:

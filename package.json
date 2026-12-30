@@ -2,7 +2,7 @@
     "name": "@enershift/infrastructure",
     "version": "0.1.0",
     "private": true,
-    "description": "Infrastruktura projektu na konkurs HackHeroes.",
+    "description": "Project infrastructure for the HackHeroes competition.",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/olek-heroes/infrastructure.git"
